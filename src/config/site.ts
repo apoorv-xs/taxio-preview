@@ -45,9 +45,9 @@ export interface TestimonialItem {
 export const SITE_CONFIG = {
   brandName: 'TAXIO',
   tagline: 'Your Journey, Our Responsibility',
-  phoneDisplay: '+91 98765 43210',
-  phoneHref: '+919876543210',
-  whatsappNumber: '919876543210',
+  phoneDisplay: '+91 90244 12220',
+  phoneHref: '+919024412220',
+  whatsappNumber: '919024412220',
   email: 'bookings@taxioindia.com',
   city: 'Jaipur, Rajasthan',
   address: 'MI Road, Near Panch Batti, Jaipur, Rajasthan 302001',
