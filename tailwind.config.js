@@ -12,7 +12,11 @@ export default {
         gold: {
           DEFAULT: '#C8A055',
           light: '#DFC182',
-          dark: '#A58038',
+          dark: '#7A5A1E',
+        },
+        terracotta: {
+          DEFAULT: '#B55239',
+          dark: '#8F3F2B',
         },
         ivory: {
           DEFAULT: '#FAF7F2',

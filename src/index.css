@@ -27,3 +27,22 @@ body {
   border-color: rgba(200, 160, 85, 0.45);
   box-shadow: 0 18px 40px -18px rgba(11, 18, 33, 0.18);
 }
+
+:focus-visible {
+  outline: 2px solid #c8a055;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

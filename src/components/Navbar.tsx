@@ -54,7 +54,8 @@ export default function Navbar() {
           onClick={() => setOpen((prev) => !prev)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 text-white hover:border-gold/60 hover:text-gold transition-colors"
+          aria-controls="mobile-nav-drawer"
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 text-white hover:border-gold/60 hover:text-gold transition-colors"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -62,6 +63,7 @@ export default function Navbar() {
 
       {/* Smooth Mobile Drawer */}
       <div
+        id="mobile-nav-drawer"
         className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out border-t border-white/10 bg-navy-deep ${
           open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 border-t-0'
         }`}

@@ -55,9 +55,8 @@ export const SITE_CONFIG = {
   hours: 'Open 24 Hours, 7 Days a Week',
   hero: {
     badge: 'Trusted Rajasthan & All-India Cab Partner',
-    title: 'Your Journey, Perfectly Crafted',
-    subtitle:
-      'Chauffeur-driven outstation cabs, punctual airport transfers, and curated Rajasthan tours with transparent fares and instant WhatsApp confirmation.',
+    title: 'Jaipur & Rajasthan Cabs From ₹12/km',
+    subtitle: 'One-way, airport, and outstation rides with instant WhatsApp confirmation.',
     image: './images/hero-rajasthan.jpg',
   },
   services: [
@@ -107,18 +106,18 @@ export const SITE_CONFIG = {
       description: 'Comfortable and economical choice for solo travelers, couples, and city rides.',
       passengers: 'Fits 4',
       luggage: '2 Medium Bags',
-      driver: '4+1 Driver',
+      driver: '1 Verified Driver',
       ac: 'AC Included',
     },
     {
       id: 'suv',
       name: 'SUV',
-      models: 'Innova Crysta / Maruti Ertiga',
+      models: 'Ertiga (₹15/km) · Innova Crysta (₹20/km)',
       rate: '₹15 - ₹20 / km',
       description: 'Spacious premium comfort with generous legroom for families and highway tours.',
       passengers: 'Fits 6-7',
       luggage: '4 Large Bags',
-      driver: '7+1 Driver',
+      driver: '1 Verified Driver',
       ac: 'Dual Zone AC',
       badge: 'Most Popular',
     },
@@ -130,7 +129,7 @@ export const SITE_CONFIG = {
       description: 'Pushback recliner seats built for weddings, corporate outings, and group tours.',
       passengers: '12-17 Seats',
       luggage: 'Roof + Boot',
-      driver: 'Pro Chauffeur',
+      driver: '1 Verified Driver',
       ac: 'Full Roof AC',
     },
   ] as FleetItem[],
@@ -154,7 +153,7 @@ export const SITE_CONFIG = {
         { day: 'Day 5', title: 'Jaisalmer Desert Experience', details: 'Sonar Quila, Patwon Ki Haveli, and sunset visit at Sam Sand Dunes.' },
         { day: 'Day 6', title: 'Departure', details: 'Morning breakfast and punctual drop-off at Jaisalmer or Jodhpur station/airport.' },
       ],
-      inclusions: ['Cab', 'Sightseeing', 'AC', 'Driver'],
+      inclusions: ['Desert Sunset', '3 Forts', 'Custom Pace'],
     },
     {
       id: 'golden-triangle',
@@ -174,7 +173,7 @@ export const SITE_CONFIG = {
         { day: 'Day 4', title: 'Jaipur Full Day', details: 'Explore Amer Fort, Hawa Mahal, City Palace, and artisan craft markets.' },
         { day: 'Day 5', title: 'Return Transfer', details: 'Relaxed morning and drop-off at Jaipur or Delhi Airport.' },
       ],
-      inclusions: ['Cab', 'Sightseeing', 'AC', 'Driver'],
+      inclusions: ['Expressway Drive', 'Taj & Forts', 'AC Sedan/SUV'],
     },
     {
       id: 'one-day-jaipur',
@@ -192,7 +191,7 @@ export const SITE_CONFIG = {
         { day: 'Option B', title: 'Same-Day Agra Taj Tour', details: 'Early departure from Jaipur with sunrise/midday Taj Mahal and Agra Fort visit.' },
         { day: 'Option C', title: 'Ajmer & Pushkar Trip', details: 'Visit Ajmer Sharif Dargah, Pushkar Lake, and Brahma Temple with comfortable return.' },
       ],
-      inclusions: ['Cab', 'Sightseeing', 'AC', 'Driver'],
+      inclusions: ['Same-Day Return', 'Temple & Forts', 'Flexible Stops'],
     },
     {
       id: 'udaipur-mount-abu',
@@ -211,7 +210,7 @@ export const SITE_CONFIG = {
         { day: 'Day 3', title: 'Drive to Mount Abu', details: 'Aravalli hill drive, Dilwara Temples, Guru Shikhar viewpoint, and Nakki Lake.' },
         { day: 'Day 4', title: 'Departure', details: 'Morning hill views followed by smooth drop-off at Abu Road or Udaipur station/airport.' },
       ],
-      inclusions: ['Cab', 'Sightseeing', 'AC', 'Driver'],
+      inclusions: ['Lake Pichola', 'Aravalli Hills', 'Family Pace'],
     },
   ] as TourPackage[],
   testimonials: [

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { X, Clock, Star, Check, MessageCircle } from 'lucide-react';
 import { TourPackage, buildWhatsAppUrl } from '../config/site';
 
@@ -7,6 +8,27 @@ interface PackageModalProps {
 }
 
 export default function PackageModal({ pkg, onClose }: PackageModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!pkg) return;
+    openerRef.current = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      openerRef.current?.focus?.();
+    };
+  }, [pkg, onClose]);
+
   if (!pkg) return null;
 
   const waUrl = buildWhatsAppUrl(
@@ -33,12 +55,13 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close package details"
-            className="absolute top-3 right-3 w-9 h-9 rounded-full bg-navy/70 hover:bg-navy text-white inline-flex items-center justify-center border border-white/20 transition-colors"
+            className="absolute top-3 right-3 w-11 h-11 rounded-full bg-navy/80 hover:bg-navy text-white inline-flex items-center justify-center border border-white/25 transition-colors"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
           <div className="absolute bottom-4 left-5 right-5 text-white">
             <div className="flex flex-wrap items-center gap-3 text-xs mb-1.5">
@@ -61,7 +84,7 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
           <p className="text-sm text-navy/80 leading-relaxed">{pkg.summary}</p>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-dark mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-gold-dark mb-3">
               Suggested Itinerary
             </h4>
             <div className="space-y-3">
@@ -75,7 +98,7 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
                   </span>
                   <div>
                     <div className="text-sm font-semibold text-navy">{step.title}</div>
-                    <p className="text-xs text-navy/70 mt-0.5 leading-relaxed">{step.details}</p>
+                    <p className="text-xs text-navy/75 mt-0.5 leading-relaxed">{step.details}</p>
                   </div>
                 </div>
               ))}
@@ -83,7 +106,7 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-dark mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-gold-dark mb-3">
               Tour Highlights
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -98,14 +121,14 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
 
           <div className="rounded-xl bg-ivory-dark/70 border border-navy/10 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <div className="font-bold uppercase tracking-wider text-navy/80 mb-1">Included</div>
-              <p className="text-navy/70 leading-relaxed">
+              <div className="font-bold uppercase tracking-[0.12em] text-navy/85 mb-1">Included</div>
+              <p className="text-navy/75 leading-relaxed">
                 Private AC cab, experienced chauffeur, fuel, and local sightseeing as per itinerary.
               </p>
             </div>
             <div>
-              <div className="font-bold uppercase tracking-wider text-navy/80 mb-1">Excluded</div>
-              <p className="text-navy/70 leading-relaxed">
+              <div className="font-bold uppercase tracking-[0.12em] text-navy/85 mb-1">Excluded</div>
+              <p className="text-navy/75 leading-relaxed">
                 Tolls, parking, state taxes, monument entry tickets, hotels, and driver allowance (₹300/day).
               </p>
             </div>
@@ -114,7 +137,7 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
 
         <div className="p-4 sm:p-5 bg-ivory border-t border-navy/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
           <div>
-            <div className="text-[11px] uppercase tracking-wider text-navy/55 font-semibold">
+            <div className="text-xs uppercase tracking-[0.12em] text-navy/65 font-semibold">
               Transparent Pricing
             </div>
             <div className="text-sm font-bold text-navy">{pkg.priceFrom}</div>
@@ -126,7 +149,7 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-gold-light text-navy font-semibold text-sm px-5 py-3 transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Enquire on WhatsApp</span>
+            <span>Get Fare on WhatsApp</span>
           </a>
         </div>
       </div>

@@ -40,8 +40,8 @@ export default function BrandLogo({ variant = 'light' }: BrandLogoProps) {
           {SITE_CONFIG.brandName}
         </span>
         <span
-          className={`text-[9px] uppercase tracking-[0.18em] mt-1 font-medium ${
-            isLight ? 'text-gold-light/80' : 'text-navy/60'
+          className={`text-xs uppercase tracking-[0.12em] mt-1 font-medium ${
+            isLight ? 'text-gold-light/90' : 'text-navy/65'
           }`}
         >
           {SITE_CONFIG.tagline}
