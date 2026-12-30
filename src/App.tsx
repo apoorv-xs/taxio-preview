@@ -13,6 +13,7 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Share2,
   CheckCircle2,
   Navigation,
   Repeat,
@@ -221,8 +222,21 @@ export default function App() {
               ))}
             </div>
 
-            <div className="mt-8 rounded-xl bg-white border border-navy/10 px-5 py-3.5 text-center text-xs font-medium text-navy/80">
-              <strong className="text-navy">Fare Transparency:</strong> Outstation min. 250 km/day &middot; Driver allowance ₹300/day &middot; Tolls, parking &amp; state tax at actuals
+            <div className="mt-8 rounded-xl bg-white border border-navy/10 px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-medium text-navy/80">
+              <span>
+                <strong className="text-navy">Fare Transparency:</strong> Outstation min. 250 km/day &middot; Driver allowance ₹300/day &middot; Tolls, parking &amp; state tax at actuals
+              </span>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  'TAXIO Jaipur Cab Rates: Sedan ₹12/km, SUV ₹15-₹20/km, Tempo Traveller ₹26/km. Check full details & book instantly: https://apoorv-xs.github.io/taxio-preview/'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-ivory-dark hover:bg-gold/25 border border-navy/15 px-3 py-1.5 text-[11px] font-semibold text-navy whitespace-nowrap shrink-0 transition-colors"
+              >
+                <Share2 className="w-3.5 h-3.5 text-gold-dark" />
+                <span>Share Rate Card on WhatsApp</span>
+              </a>
             </div>
           </div>
         </section>
@@ -618,6 +632,16 @@ export default function App() {
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
             <span>&copy; 2026 {SITE_CONFIG.brandName}. All rights reserved.</span>
+            <a
+              href={buildWhatsAppUrl(
+                'Hi TAXIO, I own a yellow-plate cab and would like to attach with your fleet.\nCar Model:\nYear:\nBase Area:'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold-light/85 hover:text-gold underline underline-offset-2 transition-colors"
+            >
+              Own a yellow-plate cab? Attach with us on WhatsApp
+            </a>
             <span>Preview concept prepared for Nitin Saharan</span>
           </div>
         </div>

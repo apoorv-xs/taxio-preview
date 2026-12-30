@@ -7,15 +7,24 @@ type TripType = 'One-Way' | 'Round-Trip' | 'Local / Airport';
 const TRIP_TABS: TripType[] = ['One-Way', 'Round-Trip', 'Local / Airport'];
 const LOCAL_PACKAGES = ['Airport Transfer', '4 Hrs / 40 km', '8 Hrs / 80 km', '12 Hrs / 120 km'];
 
+function getOffsetDateISO(offsetDays = 0): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return d.toISOString().split('T')[0];
+}
+
 export default function HeroBooking() {
+  const todayISO = getOffsetDateISO(0);
+  const tomorrowISO = getOffsetDateISO(1);
   const [tripType, setTripType] = useState<TripType>('One-Way');
   const [pickup, setPickup] = useState('Jaipur');
   const [drop, setDrop] = useState('Delhi Airport');
-  const [date, setDate] = useState('');
+  const [date, setDate] = useState(todayISO);
   const [returnDate, setReturnDate] = useState('');
   const [localPackage, setLocalPackage] = useState('Airport Transfer');
   const [pickupTime, setPickupTime] = useState('');
   const [carType, setCarType] = useState('SUV (Crysta / Ertiga)');
+  const [lastWaUrl, setLastWaUrl] = useState<string | null>(null);
 
   const handleBookingSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -33,7 +42,10 @@ export default function HeroBooking() {
       if (pickupTime) lines.push(`Pickup Time: ${pickupTime}`);
     }
     lines.push(`Car: ${carType}`);
-    window.open(buildWhatsAppUrl(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    lines.push('[Ref: WA-Community]');
+    const url = buildWhatsAppUrl(lines.join('\n'));
+    setLastWaUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -177,19 +189,46 @@ export default function HeroBooking() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <label className="block">
-                    <span className="text-xs font-semibold text-navy/80 mb-1.5 flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-gold-dark" />
-                      Travel Date
-                    </span>
+                  <div className="block">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-xs font-semibold text-navy/80 flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-gold-dark" />
+                        Travel Date
+                      </span>
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setDate(todayISO)}
+                          className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border transition-colors ${
+                            date === todayISO
+                              ? 'bg-navy text-white border-navy'
+                              : 'bg-ivory text-navy/70 border-navy/15 hover:border-gold'
+                          }`}
+                        >
+                          Today
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDate(tomorrowISO)}
+                          className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border transition-colors ${
+                            date === tomorrowISO
+                              ? 'bg-navy text-white border-navy'
+                              : 'bg-ivory text-navy/70 border-navy/15 hover:border-gold'
+                          }`}
+                        >
+                          Tomorrow
+                        </button>
+                      </div>
+                    </div>
                     <input
                       type="date"
                       required
+                      min={todayISO}
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
                       className="w-full rounded-lg border border-navy/15 bg-ivory/60 px-3 py-2.5 text-sm text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25"
                     />
-                  </label>
+                  </div>
 
                   {tripType === 'Round-Trip' ? (
                     <label className="block">
@@ -286,6 +325,17 @@ export default function HeroBooking() {
                   <span>Get Fare on WhatsApp</span>
                   <ArrowRight className="w-4 h-4 text-gold" />
                 </button>
+
+                {lastWaUrl && (
+                  <a
+                    href={lastWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center text-xs font-semibold text-navy/80 underline decoration-gold underline-offset-2 hover:text-navy"
+                  >
+                    Tap here if WhatsApp didn&apos;t open
+                  </a>
+                )}
               </form>
             </div>
           </div>
