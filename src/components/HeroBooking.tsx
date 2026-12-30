@@ -11,7 +11,7 @@ export default function HeroBooking() {
   const [pickup, setPickup] = useState('Jaipur');
   const [drop, setDrop] = useState('Delhi Airport');
   const [date, setDate] = useState('');
-  const [carType, setCarType] = useState('SUV (Innova Crysta / Ertiga)');
+  const [carType, setCarType] = useState('SUV (Crysta / Ertiga)');
 
   const handleBookingSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -188,11 +188,11 @@ export default function HeroBooking() {
                     <select
                       value={carType}
                       onChange={(e) => setCarType(e.target.value)}
-                      className="w-full rounded-lg border border-navy/15 bg-ivory/60 px-3 py-2.5 text-sm text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25"
+                      className="w-full rounded-lg border border-navy/15 bg-ivory/60 pl-3 pr-8 py-2.5 text-sm text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25"
                     >
                       <option>Sedan (Dzire / Etios)</option>
-                      <option>SUV (Innova Crysta / Ertiga)</option>
-                      <option>Tempo Traveller (12-17 Seater)</option>
+                      <option>SUV (Crysta / Ertiga)</option>
+                      <option>Tempo (12-17 Seater)</option>
                     </select>
                   </label>
                 </div>
