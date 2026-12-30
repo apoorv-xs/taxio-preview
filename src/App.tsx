@@ -13,7 +13,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  ArrowRight,
   CheckCircle2,
   Navigation,
   Repeat,
@@ -65,6 +64,24 @@ export default function App() {
       <main>
         <HeroBooking />
 
+        {/* Compact Trust Strip */}
+        <section className="bg-navy-light text-white border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-medium text-white/90">
+            <span className="inline-flex items-center gap-2">
+              <UserCheck className="w-4 h-4 text-gold shrink-0" />
+              Verified Chauffeurs
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Shield className="w-4 h-4 text-gold shrink-0" />
+              Yellow-Plate GPS Cabs
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Clock className="w-4 h-4 text-gold shrink-0" />
+              24/7 Support
+            </span>
+          </div>
+        </section>
+
         {/* Core Taxi Services */}
         <section id="services" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,9 +124,9 @@ export default function App() {
                         href={buildWhatsAppUrl(service.whatsappText)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-navy/15 bg-ivory hover:bg-navy hover:text-white hover:border-navy text-navy font-semibold text-xs py-2.5 transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-navy hover:bg-navy-light text-white font-semibold text-xs py-2.5 transition-colors"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="w-3.5 h-3.5 text-gold" />
                         <span>Book on WhatsApp</span>
                       </a>
                     </div>
@@ -195,17 +212,17 @@ export default function App() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mt-6 w-full inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-sm py-3 transition-colors ${
-                      car.badge
-                        ? 'bg-navy hover:bg-navy-light text-white'
-                        : 'bg-gold/15 hover:bg-navy hover:text-white text-navy border border-gold/40 hover:border-navy'
-                    }`}
+                    className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-navy hover:bg-navy-light text-white font-semibold text-sm py-3 transition-colors"
                   >
+                    <MessageCircle className="w-4 h-4 text-gold" />
                     <span>Get Instant Quote</span>
-                    <ArrowRight className="w-4 h-4" />
                   </a>
                 </article>
               ))}
+            </div>
+
+            <div className="mt-8 rounded-xl bg-white border border-navy/10 px-5 py-3.5 text-center text-xs font-medium text-navy/80">
+              <strong className="text-navy">Fare Transparency:</strong> Outstation min. 250 km/day &middot; Driver allowance ₹300/day &middot; Tolls, parking &amp; state tax at actuals
             </div>
           </div>
         </section>
@@ -242,7 +259,9 @@ export default function App() {
                     </div>
                     <div className="absolute top-3 right-3 inline-flex items-center gap-1 bg-white/95 text-navy text-xs font-bold px-2.5 py-1.5 rounded-full shadow-sm">
                       <Star className="w-3.5 h-3.5 text-gold fill-gold" />
-                      <span>{pkg.rating}</span>
+                      <span>
+                        {pkg.rating} <span className="font-normal text-navy/60">({pkg.reviews})</span>
+                      </span>
                     </div>
                   </div>
 
@@ -349,21 +368,24 @@ export default function App() {
             <h2 className="font-serif-display text-3xl sm:text-5xl font-bold leading-tight">
               Ready to Start Your Journey?
             </h2>
-            <p className="mt-4 text-base text-white/75 max-w-2xl mx-auto leading-relaxed">
-              Chat with our team on WhatsApp to lock in your cab or tailor a custom Rajasthan tour in minutes.
+            <p className="mt-4 text-base text-white/75 max-w-xl mx-auto leading-relaxed">
+              Message us on WhatsApp to confirm your cab or custom Rajasthan itinerary fast.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="#packages"
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-gold hover:bg-gold-light text-navy font-semibold text-sm px-7 py-3.5 transition-colors"
+                href={buildWhatsAppUrl('Hi TAXIO, I would like to plan a cab or Rajasthan tour.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-gold-light text-navy font-semibold text-sm px-7 py-3.5 transition-colors"
               >
-                Browse All Tours
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
               </a>
               <a
-                href="#contact"
+                href="#packages"
                 className="w-full sm:w-auto inline-flex items-center justify-center rounded-lg border border-white/30 hover:border-gold hover:text-gold text-white font-semibold text-sm px-7 py-3.5 transition-colors"
               >
-                Contact Us
+                Browse All Tours
               </a>
             </div>
           </div>
@@ -523,7 +545,7 @@ export default function App() {
                 href={buildWhatsAppUrl('Hi TAXIO, I would like to enquire about a trip.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-4 py-2.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-gold hover:bg-gold-light text-navy font-semibold text-xs px-4 py-2.5 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Chat on WhatsApp</span>
@@ -607,9 +629,9 @@ export default function App() {
           href={buildWhatsAppUrl('Hi TAXIO, I would like to book a cab.')}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 text-white font-semibold text-xs py-3"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy border border-gold/40 text-white font-semibold text-xs py-3"
         >
-          <MessageCircle className="w-4 h-4" />
+          <MessageCircle className="w-4 h-4 text-gold" />
           <span>WhatsApp</span>
         </a>
         <a

@@ -95,6 +95,21 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
               ))}
             </div>
           </div>
+
+          <div className="rounded-xl bg-ivory-dark/70 border border-navy/10 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <div className="font-bold uppercase tracking-wider text-navy/80 mb-1">Included</div>
+              <p className="text-navy/70 leading-relaxed">
+                Private AC cab, experienced chauffeur, fuel, and local sightseeing as per itinerary.
+              </p>
+            </div>
+            <div>
+              <div className="font-bold uppercase tracking-wider text-navy/80 mb-1">Excluded</div>
+              <p className="text-navy/70 leading-relaxed">
+                Tolls, parking, state taxes, monument entry tickets, hotels, and driver allowance (₹300/day).
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="p-4 sm:p-5 bg-ivory border-t border-navy/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
